@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: courier
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+    ports:
+      - "5432:5432"
+  backend:
+    build: ../backend
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgres://postgres:example@postgres:5432/courier
+  frontend:
+    build: ../frontend
+    ports:
+      - "3000:3000"
+  aiprice:
+    build: ../ai-price-calculator
+    ports:
+      - "9000:9000"
+      

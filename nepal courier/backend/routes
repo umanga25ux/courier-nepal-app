@@ -1,0 +1,16 @@
+// backend/routes/shipment.ts
+import { Router } from 'express';
+const router = Router();
+
+router.post('/book', (req, res) => {
+  // Implement booking, generate tracking ID, save to DB
+  res.json({ trackingId: 'exampleId', price: 100 }); // for starter
+});
+router.get('/track/:trackingId', (req, res) => {
+  // Fetch shipment and updates
+  res.json({
+    shipment: { trackingId: req.params.trackingId, status: 'In Transit' },
+    updates: [{ status: 'Booked', location: 'Kathmandu', updatedBy: 'Branch', updatedAt: new Date() }]
+  });
+});
+export default router;

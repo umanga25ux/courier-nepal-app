@@ -1,0 +1,31 @@
+// frontend/components/BookingFormStep.tsx
+import React, { useState } from 'react';
+import postalCodes from '../data/postal_codes.json';
+import itemsList from '../data/items_list.json';
+export default function BookingFormStep() {
+  const [step, setStep] = useState(1);
+  const [form, setForm] = useState({ shipperName: '', shipperPhone: '', shipperAddress: '', shipperPostalCode: '', consigneeName: '', consigneePhone: '', consigneeAddress: '', consigneePostalCode: '', type: '', weight: '', items: [], description: '' });
+  const [price, setPrice] = useState<number | null>(null);
+  return (
+    <div>
+      {step === 1 && (<div>
+        <h2>Shipper Info</h2>
+        <input placeholder="Name" value={form.shipperName} onChange={e=>setForm({...form,shipperName:e.target.value})}/>
+        <button onClick={()=>setStep(2)}>Next</button>
+      </div>)}
+      {step === 2 && (<div>
+        <h2>Consignee Info</h2>
+        <input placeholder="Name" value={form.consigneeName} onChange={e=>setForm({...form,consigneeName:e.target.value})}/>
+        <button onClick={()=>setStep(3)}>Next</button>
+      </div>)}
+      {step === 3 && (<div>
+        <h2>Shipment Details</h2>
+        <select value={form.type} onChange={e=>setForm({...form,type:e.target.value})}>
+          {itemsList.map(item=><option key={item.name}>{item.name}</option>)}
+        </select>
+        <button type="submit">Book Shipment</button>
+        {price && <div>Estimated Price: NPR {price}</div>}
+      </div>)}
+    </div>
+  );
+}

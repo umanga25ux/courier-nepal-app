@@ -1,0 +1,8 @@
+// backend/controllers/shipmentController.ts
+// Example Placeholder Controller
+export const createShipment = async (req, res) => {
+  // Booking logic here
+};
+export const getShipment = async (req, res) => {
+  // Tracking logic here
+};

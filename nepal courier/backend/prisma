@@ -1,0 +1,75 @@
+// backend/prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+generator client {
+  provider = "prisma-client-js"
+}
+model User {
+  id        Int    @id @default(autoincrement())
+  name      String
+  phone     String
+  address   String
+  postalCode String
+  role      String // 'user', 'branch', 'admin'
+  Shipments Shipment[]
+}
+model Branch {
+  id        Int    @id @default(autoincrement())
+  name      String
+  city      String
+  address   String
+  postalCode String
+  contact   String
+  Shipments Shipment[]
+  Comments  BranchComment[]
+}
+model PostalCode {
+  id        Int    @id @default(autoincrement())
+  city      String
+  postalCode String @unique
+}
+model Item {
+  id        Int    @id @default(autoincrement())
+  name      String @unique
+  allowed   Boolean @default(true)
+}
+model Shipment {
+  id            Int      @id @default(autoincrement())
+  trackingId    String   @unique
+  shipperId     Int
+  consigneeName String
+  consigneePhone String
+  consigneeAddress String
+  consigneePostalCode String
+  type          String
+  weight        Float
+  description   String
+  price         Float
+  status        String
+  createdAt     DateTime @default(now())
+  Updates       ShipmentUpdate[]
+  Comments      BranchComment[]
+  Shipper       User @relation(fields: [shipperId], references: [id])
+}
+model ShipmentUpdate {
+  id         Int      @id @default(autoincrement())
+  shipmentId Int
+  branchId   Int
+  status     String
+  location   String
+  updatedBy  String
+  updatedAt  DateTime @default(now())
+  Shipment   Shipment @relation(fields: [shipmentId], references: [id])
+  Branch     Branch   @relation(fields: [branchId], references: [id])
+}
+model BranchComment {
+  id         Int      @id @default(autoincrement())
+  shipmentId Int
+  branchId   Int
+  comment    String
+  createdAt  DateTime @default(now())
+  Shipment   Shipment @relation(fields: [shipmentId], references: [id])
+  Branch     Branch   @relation(fields: [branchId], references: [id])
+}

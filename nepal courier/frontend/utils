@@ -1,0 +1,5 @@
+// frontend/utils/api.ts
+export async function estimatePrice(origin, destination, type, weight) {
+  // Call backend or AI microservice here
+  return { price: 100 };
+}

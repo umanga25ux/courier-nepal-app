@@ -1,0 +1,11 @@
+// frontend/components/TrackingTimeline.tsx
+export default function TrackingTimeline({updates}) {
+  return (
+    <div>
+      <h3>Timeline</h3>
+      {updates.map((up,i)=>(
+        <div key={i}>{up.status} - {up.location} - {up.updatedBy} - {String(up.updatedAt)}</div>
+      ))}
+    </div>
+  );
+}
